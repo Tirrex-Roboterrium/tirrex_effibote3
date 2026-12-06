@@ -1,21 +1,20 @@
 name: "base"
+launch:
+  - include:
+      file: "$(find-pkg-share romea_mobile_base_meta_bringup)/profile/robot.launch.py"
+      arg:
+        - name: "joystick_topic"
+          value: "/effibote3/joystick/joy"
+        - name: "joystick_configuration_file_path"
+          value: "$(find-pkg-share romea_joystick_utils)/config/microsoft_xbox.yaml"
+  - include:
+      file: "$(find-pkg-share romea_mobile_base_meta_bringup)/profile/localisation_plugin.launch.py"
 configuration:
-  type: effibote3
-# control:  not yet implemented
-#   controller_manager:
-#     update_rate: 100
-#     configuration:
-#       pkg: adap2e_bringup
-#       file: config/controller_manager.yaml
-#   controller:
-#     configuration:
-#       pkg: adap2e_bringup
-#       file: config/mobile_base_controller.yaml
+  manufacturer: effidence
+  model: effibote3
+  version: ""
 records:
   joint_states: true
   controller/odom: true
   controller/odometry: true
   controller/kinematic: true
-simulation:
-  initial_xyz: [0.0, 0.0, 0.0]
-  initial_rpy: [0.0, 0.0, 0.0]

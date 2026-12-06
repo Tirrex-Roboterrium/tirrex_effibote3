@@ -1,18 +1,22 @@
 name: "lidar"
-driver:
-  package: "sick_scan"
-  executable: "sick_generic_caller"
-  parameters:
-    hostname: "192.168.1.112"
-    port: 2112
+launch:
+  - include:
+      file: "$(find-pkg-share romea_lidar_meta_bringup)/profile/sick_scan_xd_lms1xx.launch.py"
+      arg:
+        - name: ip
+          value: "192.168.1.112"
+        - name: port
+          value: "2112"
+  - include:
+      file: $(find-pkg-share romea_lidar_meta_bringup)/profile/gz_bridge.launch.py
+      if: $(eval "'$(var mode)' == 'simulation_gazebo'")
 configuration:
-  type: sick
-  # model: mrs1000
-  # resolution: 0.25
-  model: lms151
-  resolution: 0.5
+  manufacturer: sick
+  model: lms
+  version: 151
   rate: 50
-geometry:
+  resolution: 0.5
+location:
   parent_link: "base_link"
   xyz: [0.42, 0.0, 0.3]
   rpy: [0.0, 0.0, 0.0]

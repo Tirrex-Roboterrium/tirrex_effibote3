@@ -1,15 +1,25 @@
 name: "imu"
-driver:
-  package: "xsens_driver"
-  executable: mtnode.py
-  parameters:
-    device: "/dev/ttyUSB0"
-    baudrate: 115200
+launch:
+  - include:
+      file: "$(find-pkg-share romea_imu_meta_bringup)/profile/xsens_driver.launch.py"
+      arg:
+        - name: device
+          value: /dev/ttyUSB0
+        - name: baudrate
+          value: "115200"
+  - include:
+      file: "$(find-pkg-share romea_imu_meta_bringup)/profile/localisation_plugin.launch.py"
+      arg:
+        - name: odom_topic
+          value: /$(var robot_namespace)/base/controller/odom
+  - include:
+      file: $(find-pkg-share romea_imu_meta_bringup)/profile/gz_bridge.launch.py
+      if: $(eval "'$(var mode)' == 'simulation_gazebo'")
 configuration:
-  type: xsens
+  manufacturer: xsens
   model: mti
   rate: 100
-geometry:
+location:
   parent_link: "base_link"
   xyz: [0.0, 0.0, 0.2]
   rpy: [0.0, 0.0, 0.0]
