@@ -11,9 +11,22 @@
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <depend>launch</depend>
-  <depend>ament_index_python</depend>
-  <depend>tirrex_core</depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>effibote3_bringup</exec_depend>
+  <exec_depend>effibote3_description</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>romea_gps_meta_bringup</exec_depend>
+  <exec_depend>romea_imu_meta_bringup</exec_depend>
+  <exec_depend>romea_joystick_meta_bringup</exec_depend>
+  <exec_depend>romea_joystick_utils</exec_depend>
+  <exec_depend>romea_lidar_meta_bringup</exec_depend>
+  <exec_depend>romea_mobile_base_meta_bringup</exec_depend>
+  <exec_depend>romea_robot_meta_bringup</exec_depend>
+  <exec_depend>romea_robot_to_world_localisation_core</exec_depend>
+  <exec_depend>romea_simulation_gazebo_worlds</exec_depend>
+  <exec_depend>romea_simulation_meta_bringup</exec_depend>
+  <exec_depend>tirrex_core</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>
